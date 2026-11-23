@@ -1,0 +1,13 @@
+.table th, .table td {
+    white-space: nowrap;
+}
+
+.pending-highlight {
+    color: #dc3545;
+    font-weight: 600;
+}
+
+.paid-clear {
+    color: #198754;
+    font-weight: 600;
+}
