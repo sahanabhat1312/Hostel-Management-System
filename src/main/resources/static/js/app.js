@@ -1,5 +1,6 @@
 const API_BASE = '/api/v1/hostel-students';
 
+const studentModalEl = document.getElementById('studentModal');
 const studentForm = document.getElementById('studentForm');
 const studentIdInput = document.getElementById('studentId');
 const studentNameInput = document.getElementById('studentName');
@@ -11,17 +12,18 @@ const pendingFeesPreview = document.getElementById('pendingFeesPreview');
 
 const formTitle = document.getElementById('formTitle');
 const submitBtn = document.getElementById('submitBtn');
-const resetBtn = document.getElementById('resetBtn');
+const openAddModalBtn = document.getElementById('openAddModalBtn');
 const tableBody = document.getElementById('studentTableBody');
 const tableTitle = document.getElementById('tableTitle');
 const recordCount = document.getElementById('recordCount');
 const alertBox = document.getElementById('alertBox');
 
-document.addEventListener('DOMContentLoaded', () => {
-    loadAllStudents();
-});
+let currentDisplayedStudents = [];
 
-// Live preview calculation for Pending Fees = TotalFees - FeesPaid
+function getModalInstance() {
+    return bootstrap.Modal.getOrCreateInstance(studentModalEl);
+}
+
 function updatePendingPreview() {
     const total = parseFloat(totalFeesInput.value) || 0;
     const paid = parseFloat(feesPaidInput.value) || 0;
@@ -47,7 +49,12 @@ function resetForm() {
     submitBtn.textContent = 'Save Student';
 }
 
-resetBtn.addEventListener('click', resetForm);
+openAddModalBtn.addEventListener('click', () => {
+    resetForm();
+    getModalInstance().show();
+});
+
+studentModalEl.addEventListener('hidden.bs.modal', resetForm);
 
 async function fetchAndRender(url, title = 'Hostel Students') {
     try {
@@ -64,14 +71,12 @@ async function fetchAndRender(url, title = 'Hostel Students') {
     }
 }
 
-function loadAllStudents() {
-    fetchAndRender(API_BASE, 'All Hostel Students');
-}
-
 function renderTable(students) {
+    currentDisplayedStudents = students;
     recordCount.textContent = `${students.length} record${students.length === 1 ? '' : 's'}`;
+
     if (students.length === 0) {
-        tableBody.innerHTML = '<tr><td colspan="7" class="text-center text-muted py-3">No records found.</td></tr>';
+        tableBody.innerHTML = '<tr><td colspan="7" class="text-center text-muted py-4">No records to display.</td></tr>';
         return;
     }
 
@@ -101,7 +106,7 @@ function escapeHtml(text) {
     return div.innerHTML;
 }
 
-// Create or Update Student
+// Create (POST) or Update (PUT) Student
 studentForm.addEventListener('submit', async (e) => {
     e.preventDefault();
 
@@ -111,7 +116,6 @@ studentForm.addEventListener('submit', async (e) => {
     const totalFees = parseFloat(totalFeesInput.value);
     const feesPaid = parseFloat(feesPaidInput.value);
 
-    // Client-side validation
     if (!studentName || !roomNumber || !admissionDate || isNaN(totalFees) || isNaN(feesPaid)) {
         showAlert('All fields are required.', 'danger');
         return;
@@ -153,15 +157,25 @@ studentForm.addEventListener('submit', async (e) => {
             throw new Error(errData.message || 'Failed to save student record');
         }
 
+        const savedStudent = await response.json();
+        getModalInstance().hide();
         showAlert(id ? 'Student updated successfully.' : 'Student added successfully.');
-        resetForm();
-        loadAllStudents();
+
+        if (id && currentDisplayedStudents.some(s => s.studentId === savedStudent.studentId)) {
+            const updatedList = currentDisplayedStudents.map(s =>
+                s.studentId === savedStudent.studentId ? savedStudent : s
+            );
+            renderTable(updatedList);
+        } else {
+            tableTitle.textContent = id ? 'Updated Student Record' : 'Newly Added Student';
+            renderTable([savedStudent]);
+        }
     } catch (error) {
         showAlert(error.message, 'danger');
     }
 });
 
-// Load single student into form for editing
+// Load single student into modal for editing
 window.editStudent = async function (id) {
     try {
         const response = await fetch(`${API_BASE}/${id}`);
@@ -179,12 +193,13 @@ window.editStudent = async function (id) {
 
         formTitle.textContent = `Edit Student #${student.studentId}`;
         submitBtn.textContent = 'Update Student';
+        getModalInstance().show();
     } catch (error) {
         showAlert(error.message, 'danger');
     }
 };
 
-// Delete student (handles 204 No Content safely)
+// Delete student
 window.deleteStudent = async function (id) {
     if (!confirm(`Are you sure you want to delete student ID ${id}?`)) {
         return;
@@ -196,10 +211,8 @@ window.deleteStudent = async function (id) {
             throw new Error(errData.message || 'Failed to delete student');
         }
         showAlert('Student deleted successfully.');
-        if (studentIdInput.value === String(id)) {
-            resetForm();
-        }
-        loadAllStudents();
+        const remaining = currentDisplayedStudents.filter(s => s.studentId !== id);
+        renderTable(remaining);
     } catch (error) {
         showAlert(error.message, 'danger');
     }
@@ -233,10 +246,10 @@ document.getElementById('btnDateReport').addEventListener('click', () => {
     fetchAndRender(`${API_BASE}/reports/admissions?${params.toString()}`, `Report: Admissions (${start} to ${end})`);
 });
 
-// Reset filter to show all records
+// Show All records only when clicking "All"
 document.getElementById('btnShowAll').addEventListener('click', () => {
     document.getElementById('filterRoom').value = '';
     document.getElementById('filterStart').value = '';
     document.getElementById('filterEnd').value = '';
-    loadAllStudents();
+    fetchAndRender(API_BASE, 'All Hostel Students');
 });
