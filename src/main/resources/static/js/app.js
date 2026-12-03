@@ -25,8 +25,8 @@ function getModalInstance() {
 }
 
 function updatePendingPreview() {
-    const total = parseFloat(totalFeesInput.value) || 0;
-    const paid = parseFloat(feesPaidInput.value) || 0;
+    const total = parseInt(totalFeesInput.value, 10) || 0;
+    const paid = parseInt(feesPaidInput.value, 10) || 0;
     const pending = Math.max(0, total - paid);
     pendingFeesPreview.value = pending.toFixed(2);
 }
@@ -113,21 +113,29 @@ studentForm.addEventListener('submit', async (e) => {
     const studentName = studentNameInput.value.trim();
     const roomNumber = roomNumberInput.value.trim();
     const admissionDate = admissionDateInput.value;
-    const totalFees = parseFloat(totalFeesInput.value);
-    const feesPaid = parseFloat(feesPaidInput.value);
+    const totalFeesRaw = totalFeesInput.value.trim();
+    const feesPaidRaw = feesPaidInput.value.trim();
 
-    if (!studentName || !roomNumber || !admissionDate || isNaN(totalFees) || isNaN(feesPaid)) {
+    if (!studentName || !roomNumber || !admissionDate || !totalFeesRaw || !feesPaidRaw) {
         showAlert('All fields are required.', 'danger');
         return;
     }
-    if (!/^[A-Za-z0-9-]{1,10}$/.test(roomNumber)) {
-        showAlert('Room number must be 1-10 alphanumeric characters.', 'danger');
+    if (!/^[A-Za-z ]{1,100}$/.test(studentName)) {
+        showAlert('Student name must contain letters (A-Z) and spaces only.', 'danger');
         return;
     }
-    if (totalFees < 0 || feesPaid < 0) {
-        showAlert('Fee values must be non-negative.', 'danger');
+    if (!/^[0-9]{1,10}$/.test(roomNumber)) {
+        showAlert('Room number must contain digits (0-9) only.', 'danger');
         return;
     }
+    if (!/^[0-9]+$/.test(totalFeesRaw) || !/^[0-9]+$/.test(feesPaidRaw)) {
+        showAlert('Total fees and fees paid must contain digits (0-9) only.', 'danger');
+        return;
+    }
+
+    const totalFees = parseInt(totalFeesRaw, 10);
+    const feesPaid = parseInt(feesPaidRaw, 10);
+
     if (feesPaid > totalFees) {
         showAlert('Fees paid cannot exceed total fees.', 'danger');
         return;
@@ -187,8 +195,8 @@ window.editStudent = async function (id) {
         studentNameInput.value = student.studentName;
         roomNumberInput.value = student.roomNumber;
         admissionDateInput.value = student.admissionDate;
-        totalFeesInput.value = student.totalFees;
-        feesPaidInput.value = student.feesPaid;
+        totalFeesInput.value = Math.trunc(Number(student.totalFees));
+        feesPaidInput.value = Math.trunc(Number(student.feesPaid));
         updatePendingPreview();
 
         formTitle.textContent = `Edit Student #${student.studentId}`;

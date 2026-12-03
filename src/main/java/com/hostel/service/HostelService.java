@@ -11,7 +11,6 @@ public interface HostelService {
     HostelStudentDTO updateStudent(Integer id, HostelStudentDTO dto);
     void deleteStudent(Integer id);
 
-    // Report Operations
     List<HostelStudentDTO> getPendingFeesReport();
     List<HostelStudentDTO> getRoomReport(String roomNo);
     List<HostelStudentDTO> getAdmissionsReport(LocalDate start, LocalDate end);

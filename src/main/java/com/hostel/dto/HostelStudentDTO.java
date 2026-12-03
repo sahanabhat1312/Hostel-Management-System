@@ -10,21 +10,24 @@ public class HostelStudentDTO {
 
     @NotBlank(message = "Student name is required")
     @Size(max = 100, message = "Student name must not exceed 100 characters")
+    @Pattern(regexp = "^[A-Za-z ]{1,100}$", message = "Student name must contain letters (A-Z) and spaces only")
     private String studentName;
 
     @NotBlank(message = "Room number is required")
-    @Pattern(regexp = "^[A-Za-z0-9-]{1,10}$", message = "Room number must be 1-10 alphanumeric characters")
+    @Pattern(regexp = "^[0-9]{1,10}$", message = "Room number must contain digits (0-9) only")
     private String roomNumber;
 
     @NotNull(message = "Admission date is required")
     private LocalDate admissionDate;
 
     @NotNull(message = "Total fees is required")
-    @DecimalMin(value = "0.00", message = "Total fees must be non-negative")
+    @DecimalMin(value = "0", message = "Total fees must be non-negative")
+    @Digits(integer = 8, fraction = 0, message = "Total fees must contain digits (0-9) only")
     private BigDecimal totalFees;
 
     @NotNull(message = "Fees paid is required")
-    @DecimalMin(value = "0.00", message = "Fees paid must be non-negative")
+    @DecimalMin(value = "0", message = "Fees paid must be non-negative")
+    @Digits(integer = 8, fraction = 0, message = "Fees paid must contain digits (0-9) only")
     private BigDecimal feesPaid;
 
     private BigDecimal pendingFees;
