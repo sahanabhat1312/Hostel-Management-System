@@ -1,197 +1,320 @@
-/* Warm Creamy Page Background */
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
+
+:root {
+    --bg-canvas: #F8FAFC;
+    --surface-card: #FFFFFF;
+    --border-subtle: #E2E8F0;
+    --text-primary: #0F172A;
+    --text-secondary: #475569;
+    --brand-navy: #0F172A;
+    --brand-teal: #0D9488;
+    --brand-teal-hover: #0F766E;
+    --brand-indigo: #2563EB;
+    --brand-indigo-hover: #1D4ED8;
+    --brand-amber: #D97706;
+    --brand-amber-hover: #B45309;
+    --brand-emerald: #10B981;
+    --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.05), 0 1px 2px rgba(15, 23, 42, 0.03);
+    --shadow-md: 0 10px 25px -5px rgba(15, 23, 42, 0.07), 0 8px 10px -6px rgba(15, 23, 42, 0.04);
+    --shadow-lg: 0 20px 30px -10px rgba(15, 23, 42, 0.14);
+}
+
+/* Global Canvas & Typography */
 body {
-    background-color: #FAF6EE !important;
-    color: #2B2D2F;
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: var(--bg-canvas) !important;
+    color: var(--text-primary);
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    letter-spacing: -0.01em;
 }
 
-/* Navbar Theme */
+h1, h2, h3, h4, h5, .navbar-brand {
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    color: var(--text-primary);
+}
+
+.text-muted {
+    color: var(--text-secondary) !important;
+}
+
+/* Sleek Top Navigation Bar */
 .navbar.bg-dark {
-    background-color: #1E3A3A !important;
-    box-shadow: 0 2px 8px rgba(30, 58, 58, 0.15);
+    background: linear-gradient(135deg, #0F172A 0%, #1E293B 100%) !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    padding-top: 0.9rem;
+    padding-bottom: 0.9rem;
+    box-shadow: 0 4px 20px rgba(15, 23, 42, 0.12);
 }
 
-/* Cards & Tables */
+.navbar-brand {
+    color: #FFFFFF !important;
+    font-size: 1.2rem;
+    letter-spacing: -0.02em;
+}
+
+/* Elevated SaaS Cards */
 .card {
-    background-color: #FFFDF8;
-    border: 1px solid #E8DEC8;
-    border-radius: 14px;
+    background-color: var(--surface-card);
+    border: 1px solid var(--border-subtle) !important;
+    border-radius: 16px !important;
+    box-shadow: var(--shadow-md) !important;
+    overflow: hidden;
+}
+
+.card-body {
+    padding: 1.75rem;
 }
 
 .card-header {
-    border-top-left-radius: 13px !important;
-    border-top-right-radius: 13px !important;
+    background-color: #FFFFFF !important;
+    color: var(--text-primary) !important;
+    border-bottom: 1px solid var(--border-subtle) !important;
+    padding: 1.15rem 1.75rem !important;
+    font-weight: 700;
+    font-size: 1.05rem;
 }
 
+/* Subtle Accent Strip on Card Headers */
 .card-header.bg-success {
-    background-color: #2A6F68 !important;
-    color: #FFFFFF !important;
+    border-left: 5px solid var(--brand-teal) !important;
 }
 
 .card-header.bg-primary {
-    background-color: #355C7D !important;
-    color: #FFFFFF !important;
+    border-left: 5px solid var(--brand-indigo) !important;
 }
 
-/* Pending Fees Page Header (Light/Deep Green-Teal instead of Orange/Terracotta) */
 .card-header.bg-warning {
-    background-color: #2A6F68 !important;
-    color: #FFFFFF !important;
+    border-left: 5px solid var(--brand-emerald) !important;
 }
 
-/* Pending Fees Page Badge (Soft Light Green instead of Red) */
-.badge.bg-danger {
-    background-color: #D8EAE5 !important;
-    color: #1E3A3A !important;
+/* Pill Badges */
+.badge {
+    padding: 0.45em 0.85em;
+    border-radius: 9999px;
     font-weight: 600;
+    font-size: 0.78rem;
+    letter-spacing: 0.01em;
+}
+
+.badge.bg-danger,
+.badge.bg-primary {
+    background-color: #CCFBF1 !important;
+    color: #0F766E !important;
+    border: 1px solid #99F6E4;
+}
+
+/* Form Controls & Inputs */
+.form-label {
+    font-weight: 600;
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    margin-bottom: 0.4rem;
+}
+
+.form-control, .form-select {
+    border: 1px solid #CBD5E1;
+    border-radius: 10px;
+    padding: 0.6rem 0.9rem;
+    font-size: 0.92rem;
+    color: var(--text-primary);
+    background-color: #FFFFFF;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.form-control:focus, .form-select:focus {
+    border-color: var(--brand-teal);
+    box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.15);
+    outline: none;
+}
+
+/* Professional Tables */
+.table {
+    margin-bottom: 0;
+    vertical-align: middle;
 }
 
 .table thead.table-dark th {
-    background-color: #1E3A3A !important;
-    border-color: #1E3A3A !important;
-}
-
-.table th, .table td {
+    background-color: #F1F5F9 !important;
+    color: #475569 !important;
+    border-top: none;
+    border-bottom: 1px solid var(--border-subtle) !important;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    padding: 0.9rem 1rem;
     white-space: nowrap;
 }
 
-/* Custom Modern Button Styling */
+.table tbody td {
+    padding: 0.95rem 1rem;
+    border-bottom: 1px solid #F1F5F9;
+    font-size: 0.9rem;
+    color: var(--text-primary);
+    white-space: nowrap;
+}
+
+.table-hover tbody tr:hover {
+    background-color: #F8FAFC !important;
+}
+
+/* Modern Buttons */
 .btn {
     border-radius: 10px;
-    font-weight: 500;
-    transition: transform 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease;
+    font-weight: 600;
+    font-size: 0.9rem;
+    padding: 0.55rem 1.15rem;
+    letter-spacing: -0.01em;
+    transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    box-shadow: var(--shadow-sm);
 }
 
 .btn:hover {
     transform: translateY(-2px);
-    box-shadow: 0 6px 14px rgba(0, 0, 0, 0.14);
+    box-shadow: 0 8px 16px -4px rgba(15, 23, 42, 0.15);
 }
 
-/* Large Visual Action Tiles on Home Page */
+/* Home Page Action Tiles */
 .action-tile {
-    min-height: 215px;
-    border-radius: 16px;
+    min-height: 225px;
+    border-radius: 20px !important;
+    border: 1px solid rgba(255, 255, 255, 0.14) !important;
     white-space: normal;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    padding: 1.75rem !important;
+    box-shadow: var(--shadow-md) !important;
+    position: relative;
+    overflow: hidden;
 }
 
 .action-tile:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.16);
+    transform: translateY(-6px);
+    box-shadow: var(--shadow-lg) !important;
 }
 
 .tile-icon {
-    width: 82px;
-    height: 82px;
-    border-radius: 50%;
-    background-color: rgba(255, 255, 255, 0.18);
+    width: 76px;
+    height: 76px;
+    border-radius: 18px;
+    background: rgba(255, 255, 255, 0.16);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 255, 255, 0.22);
     display: flex;
     align-items: center;
     justify-content: center;
+    transition: transform 0.25s ease;
 }
 
-/* Home Page Tile 1 & Save Button: Deep Teal */
+.action-tile:hover .tile-icon {
+    transform: scale(1.06);
+}
+
+/* Primary Action Colors (Modern Gradients) */
 .btn-success {
-    background-color: #2A6F68 !important;
-    border-color: #2A6F68 !important;
+    background: linear-gradient(135deg, #0D9488 0%, #0F766E 100%) !important;
+    border: none !important;
     color: #FFFFFF !important;
 }
 
 .btn-success:hover {
-    background-color: #215852 !important;
-    border-color: #215852 !important;
-    color: #FFFFFF !important;
+    background: linear-gradient(135deg, #0F766E 0%, #115E59 100%) !important;
 }
 
-/* Home Page Tile 2 & Update Button: Slate Blue */
 .btn-primary {
-    background-color: #355C7D !important;
-    border-color: #355C7D !important;
+    background: linear-gradient(135deg, #2563EB 0%, #1D4ED8 100%) !important;
+    border: none !important;
     color: #FFFFFF !important;
 }
 
 .btn-primary:hover {
-    background-color: #294863 !important;
-    border-color: #294863 !important;
-    color: #FFFFFF !important;
+    background: linear-gradient(135deg, #1D4ED8 0%, #1E40AF 100%) !important;
 }
 
-/* Home Page Tile 3: Keep Rich Terracotta */
+/* Home Page Tile 3: Warm Amber-Terracotta Gradient */
 .btn-warning.action-tile {
-    background-color: #C85A32 !important;
-    border-color: #C85A32 !important;
+    background: linear-gradient(135deg, #D97706 0%, #B45309 100%) !important;
+    border: none !important;
     color: #FFFFFF !important;
 }
 
 .btn-warning.action-tile:hover {
-    background-color: #A94825 !important;
-    border-color: #A94825 !important;
-    color: #FFFFFF !important;
+    background: linear-gradient(135deg, #B45309 0%, #92400E 100%) !important;
 }
 
-/* Pending Fees Inner Page Button ("View All Pending Fees Details"): Light/Medium Green */
+/* Pending Fees Inner Page Button: Fresh Emerald */
 .btn-warning:not(.action-tile) {
-    background-color: #40916C !important;
-    border-color: #40916C !important;
+    background: linear-gradient(135deg, #10B981 0%, #059669 100%) !important;
+    border: none !important;
     color: #FFFFFF !important;
 }
 
 .btn-warning:not(.action-tile):hover {
-    background-color: #2D6A4F !important;
-    border-color: #2D6A4F !important;
-    color: #FFFFFF !important;
+    background: linear-gradient(135deg, #059669 0%, #047857 100%) !important;
 }
 
-/* Outline Edit & Filter Buttons */
+/* Crisp Outline Buttons */
 .btn-outline-primary {
-    color: #2A6F68 !important;
-    border-color: #2A6F68 !important;
-    background-color: transparent !important;
+    color: var(--brand-teal) !important;
+    border: 1.5px solid var(--brand-teal) !important;
+    background-color: #FFFFFF !important;
 }
 
 .btn-outline-primary:hover {
-    background-color: #2A6F68 !important;
-    border-color: #2A6F68 !important;
+    background-color: var(--brand-teal) !important;
     color: #FFFFFF !important;
 }
 
-/* Delete Button */
 .btn-outline-danger {
-    color: #C0392B !important;
-    border-color: #C0392B !important;
-    background-color: transparent !important;
+    color: #E11D48 !important;
+    border: 1.5px solid #FDA4AF !important;
+    background-color: #FFF1F2 !important;
 }
 
 .btn-outline-danger:hover {
-    background-color: #C0392B !important;
-    border-color: #C0392B !important;
+    background-color: #E11D48 !important;
+    border-color: #E11D48 !important;
     color: #FFFFFF !important;
 }
 
-/* Light Green Click Effect Only When Pressed */
+.btn-outline-secondary, .btn-secondary {
+    background-color: #FFFFFF !important;
+    color: var(--text-primary) !important;
+    border: 1.5px solid #CBD5E1 !important;
+}
+
+.btn-outline-secondary:hover, .btn-secondary:hover {
+    background-color: #F1F5F9 !important;
+    border-color: #94A3B8 !important;
+}
+
+/* Active Click Feedback */
 .btn:active {
-    background-color: #52B788 !important;
-    border-color: #52B788 !important;
-    color: #FFFFFF !important;
-    transform: scale(0.98);
+    transform: scale(0.97) !important;
 }
 
-/* Unified Soft Light Green Alerts */
+/* Modern Soft Alerts */
+.alert {
+    border-radius: 12px;
+    font-weight: 500;
+    font-size: 0.9rem;
+    padding: 0.9rem 1.2rem;
+}
+
 .alert-warning,
 .alert-info,
 .alert-success {
-    background-color: #E3F1ED !important;
-    border-color: #B7D8CF !important;
-    color: #1E3A3A !important;
+    background-color: #ECFDF5 !important;
+    border: 1px solid #A7F3D0 !important;
+    color: #065F46 !important;
 }
 
 /* Fee Status Highlights */
 .pending-highlight {
-    color: #2D6A4F;
+    color: #059669;
     font-weight: 700;
 }
 
 .paid-clear {
-    color: #52B788;
+    color: #10B981;
     font-weight: 600;
 }
