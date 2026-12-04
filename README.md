@@ -112,22 +112,28 @@ Click here to access the live deployed application:
 
 
 
-## Screenshots
+# Hostel Management System
 
-### 1. Hostel Administration Dashboard
+## 1. Dashboard
 ![Dashboard](Dashboard.png)
 
-### 2. Add Student
+## 2. Add Student
 ![Add Student](AddStudent.png)
 
-### 3. View All Student Records
+## 3. View Records
 ![View Records](ViewRecords.png)
 
-### 4. Edit Student Details
+## 4. Edit Student
 ![Edit Student](EditStudent.png)
 
-### 5. Pending Fees – Search by Student ID
-![Pending Fees by ID](PendingFeesByID.png)
+## 5. Report 1 - Pending Fees by Student ID
+![Report 1](PendingFeesByID.png)
+
+## 6. Report 2 - Pending Fees by Admission Date
+![Report 2](PendingFeesByDate.png)
+
+## 7. Report 3 - View All Pending Fees
+![Report 3](AllPendingFees.png)
 
 ### 6. Pending Fees – Filter by Admission Date
 ![Pending Fees by Date](PendingFeesByDate.png)
