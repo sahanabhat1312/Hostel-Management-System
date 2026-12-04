@@ -109,3 +109,29 @@ Click here to access the live deployed application:
 ## GitHub Repository
 
 - [Hostel Management System - Source Code](https://github.com/sahanabhat1312/Hostel-Management-System)
+
+
+
+## Screenshots
+
+### 1. Hostel Administration Dashboard
+![Dashboard](Dashboard.png)
+
+### 2. Add Student
+![Add Student](AddStudent.png)
+
+### 3. View All Student Records
+![View Records](ViewRecords.png)
+
+### 4. Edit Student Details
+![Edit Student](EditStudent.png)
+
+### 5. Pending Fees – Search by Student ID
+![Pending Fees by ID](PendingFeesByID.png)
+
+### 6. Pending Fees – Filter by Admission Date
+![Pending Fees by Date](PendingFeesByDate.png)
+
+### 7. View All Pending Fees Details
+![All Pending Fees](AllPendingFees.png)
+
